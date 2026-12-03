@@ -51,15 +51,17 @@ Os nomes dos ficheiros das próximas entregas podem mudar se o docente indicar o
 
 Declaração exigida pelo enunciado: que ferramentas de IA usamos e para quê.
 
-| Ferramenta | Para quê | Em que entregas |
-|------------|----------|-----------------|
-| **Claude** (Anthropic), através do Claude Code e do claude.ai | Propor rascunhos dos documentos a partir dos materiais das aulas, do enunciado e das decisões do grupo (visão, stakeholders, riscos, processo, backlog, DoD). Rever a coerência entre documentos (datas, nomes, links). Reformular os documentos quando as aulas trazem regras novas. Apoio pontual com Git. Na construção: gerar código e testes a partir dos requisitos, do design e dos casos de teste do grupo. | E1 em diante |
+| Ferramenta | Plano | Para quê | Em que entregas |
+|------------|-------|----------|-----------------|
+| **GitHub Copilot** | Free, ou Pro através do GitHub Education (gratuito para estudantes) | Apoio à escrita e revisão dos documentos. Na construção: gerar código e testes a partir dos requisitos, do design e dos casos de teste do grupo. | E1 em diante |
+| **Claude Code** (Anthropic) | Max (pago) | Propor rascunhos dos documentos a partir dos materiais das aulas, do enunciado e das decisões do grupo (visão, stakeholders, riscos, processo, backlog, DoD). Rever a coerência entre documentos (datas, nomes, links). Reformular os documentos quando as aulas trazem regras novas. Apoio pontual com Git. Na construção: gerar código e testes a partir dos requisitos, do design e dos casos de teste do grupo. | E1 em diante |
 
 **Porque escolhemos o Claude:**
 
 - **Contexto longo.** O princípio do projeto é que *os artefactos de engenharia são o prompt*. O Claude aceita de uma vez a visão, os requisitos, os diagramas e o plano de testes, por isso a IA gera código com todo o contexto e não só com a história do momento.
 - **Trabalha sobre o repositório.** O Claude Code lê e altera os ficheiros do repositório e corre comandos (compilar, correr os testes). Assim, o ciclo *testes do grupo → IA gera → testes passam ou falham* faz-se no mesmo sítio, e cada defeito aparece num diff pequeno.
-- **Gratuito para todos os elementos.** O plano gratuito do claude.ai está disponível para todos, como o enunciado exige. Os limites desse plano estão tratados no risco R10 ([docs/riscos.md](docs/riscos.md)), que prevê uma ferramenta alternativa.
+
+**Ferramenta gratuita para os quatro elementos: GitHub Copilot** (plano Free, ou Pro através do GitHub Education), como pede o enunciado. Se o Claude Code ficar indisponível ou sem quota, o trabalho continua com o Copilot (risco R10, [docs/riscos.md](docs/riscos.md)).
 
 **Como usamos a IA:** a IA propõe e o grupo decide. Os testes são desenhados pelo grupo antes de o código ser gerado; todo o código gerado é lido e revisto por outro elemento antes de entrar em `main` (ver a [Definition of Done](docs/dod.md)). Nos sprints de construção, as interações relevantes, e o que foi aceite, alterado ou rejeitado, ficam no diário de engenharia (E4). Não colocamos dados pessoais reais, chaves de API ou palavras-passe nos prompts.
 
