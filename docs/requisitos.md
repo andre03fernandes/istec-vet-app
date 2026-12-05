@@ -40,3 +40,61 @@ O E1 deixou estes pontos em aberto. Ficaram decididos assim, antes de escrever o
 | RF08 | O sistema deve permitir à rececionista cancelar uma consulta *Marcada*. A consulta cancelada deixa de contar para a sobreposição. | H11, S3, S5 | Should | **Dada** a consulta de A das 10h00 às 10h30, cancelada, **quando** se marca outra com A às 10h00, **então** o sistema aceita. |
 | RF09 | O sistema deve permitir à rececionista reagendar uma consulta *Marcada* (nova data, hora ou veterinário), com as mesmas validações de RF03 a RF05. | H11, S5 | Should | **Dadas** a consulta do Bobi com A às 10h00 e outra de A às 11h00, **quando** a rececionista a reagenda para as 11h15 com A, **então** o sistema recusa (conflito 11h00–11h30); **quando** a reagenda para as 11h30, **então** aceita e a vaga das 10h00 fica livre. |
 | RF10 | O sistema deve permitir à rececionista marcar falta numa consulta *Marcada* só depois da hora de início. | H13, S1 | Should | **Dada** uma consulta *Marcada* para as 10h00, **quando** se marca falta às 9h50, **então** o sistema recusa; **quando** se marca às 10h20, **então** a consulta passa a *Falta*. |
+
+### 3.2 UC2 Gerir urgência
+
+| ID | Requisito | Fonte | Prior. | Critério de aceitação |
+|----|-----------|-------|:------:|-----------------------|
+| RF11 | O sistema deve permitir à rececionista registar a chegada de uma urgência (animal e motivo). A urgência fica *Aguarda triagem*, com a hora de chegada dada pelo relógio do sistema. | H5, S3 | Must | **Dado** o Bobi registado, **quando** a rececionista regista a urgência às 14h07 com o motivo "vómitos", **então** a urgência fica *Aguarda triagem*, com chegada às 14h07. |
+| RF12 | O sistema deve permitir atribuir o nível de triagem só aos perfis enfermeiro e veterinário (a diretora é veterinária). | H6, C3, S4 | Must | **Dada** uma urgência *Aguarda triagem*, **quando** o perfil rececionista tenta atribuir o nível, **então** o sistema recusa; **quando** o enfermeiro atribui o nível 2, **então** o nível fica registado. |
+| RF13 | O sistema deve aceitar só os níveis 1, 2 e 3 (D3). | H6, S4 | Must | **Quando** se tenta atribuir o nível 4 ou deixar o nível vazio, **então** o sistema recusa. |
+| RF14 | O sistema deve ordenar a fila de urgências por nível (1 primeiro) e, no mesmo nível, por hora de chegada. As que aguardam triagem aparecem à parte, por hora de chegada. | H6, P2 | Must | **Dadas** U1 (nível 2, chegada 10h00), U2 (nível 1, 10h20) e U3 (nível 2, 10h10), **quando** a fila é mostrada, **então** a ordem é U2, U1, U3. |
+| RF15 | O sistema deve permitir ao veterinário "atender a próxima": a primeira urgência da fila passa a *Em atendimento* com esse veterinário e sai da fila. | H7, S2 | Must | **Dada** a fila U2 (nível 1), U1 (nível 2), **quando** A escolhe "atender a próxima", **então** U2 fica *Em atendimento* com A. **Dada** a fila vazia, **então** o sistema indica que não há urgências à espera. |
+| RF16 | O sistema não deve alterar a hora nem o veterinário de nenhuma consulta quando uma urgência é atendida (D1). | H7, C1 | Must | **Dado** A com uma consulta às 11h00, **quando** A começa a atender uma urgência às 10h50, **então** a consulta continua às 11h00 com A. |
+| RF17 | O sistema deve assinalar como *Atrasada* cada consulta *Marcada* cuja hora de início chegue enquanto o seu veterinário tem uma urgência *Em atendimento* (D1). | H7, C1, S3 | Must | **Dados** A em atendimento desde as 10h50 e uma consulta de A às 11h00, **quando** são 11h00, **então** a agenda mostra-a como *Atrasada*; **quando** passa a *Em curso*, **então** deixa de estar assinalada. |
+
+### 3.3 UC3 Registar consulta
+
+| ID | Requisito | Fonte | Prior. | Critério de aceitação |
+|----|-----------|-------|:------:|-----------------------|
+| RF18 | O sistema deve permitir só ao veterinário da consulta iniciá-la (*Marcada → Em curso*). | H8, S2 | Must | **Dada** uma consulta de A *Marcada*, **quando** A a inicia, **então** fica *Em curso*; **quando** B a tenta iniciar, **então** o sistema recusa. |
+| RF19 | O sistema deve permitir abrir uma nota clínica (motivo, observações, diagnóstico, tratamento) só para uma consulta *Em curso* ou uma urgência *Em atendimento*. A nota fica *aberta* e ligada à consulta ou urgência e ao animal. | H8 | Must | **Dada** uma consulta *Marcada*, **quando** A tenta abrir a nota, **então** o sistema recusa. **Dada** a consulta *Em curso*, **então** a nota fica aberta e associada ao Bobi. |
+| RF20 | O sistema deve permitir alterar uma nota aberta só ao seu autor. | H8, C2 | Must | **Dada** uma nota aberta de A, **quando** A a altera, **então** a alteração é guardada; **quando** B a tenta alterar, **então** o sistema recusa. |
+| RF21 | O sistema deve recusar fechar uma nota sem diagnóstico. Ao fechar, regista o autor e a data e hora, e a consulta ou urgência passa a *Concluída* (D5). | H8, S6 | Must | **Dada** uma nota sem diagnóstico, **quando** A a tenta fechar, **então** o sistema recusa e indica o campo. **Dada** uma nota completa, **quando** A a fecha às 10h28 de 09/03, **então** fica *fechada* com "A, 09/03 10h28" e a consulta fica *Concluída*. |
+| RF22 | O sistema não deve permitir a nenhum perfil alterar ou apagar uma nota fechada. | H8, P4, S6, C2 | Must | **Dada** uma nota fechada, **quando** qualquer perfil, incluindo a diretora, a tenta alterar ou apagar, **então** o sistema recusa e indica que as correções se fazem por adenda. |
+| RF23 | O sistema deve permitir a qualquer veterinário acrescentar uma adenda a uma nota fechada, com autor e data e hora registados pelo sistema. A adenda também não se altera nem se apaga. | H12, C2 | Should | **Dada** uma nota fechada de A, **quando** B escreve uma adenda às 15h12 de 09/03, **então** a adenda fica com "B, 09/03 15h12" e o texto original da nota não muda. |
+
+### 3.4 UC4 Consultar histórico do animal
+
+| ID | Requisito | Fonte | Prior. | Critério de aceitação |
+|----|-----------|-------|:------:|-----------------------|
+| RF24 | O sistema deve mostrar o histórico do animal (consultas e urgências, com data, veterinário, tipo e nota), do mais recente para o mais antigo. | H9, P3, S2 | Must | **Dado** o Bobi com uma consulta a 03/02, uma urgência a 10/05 e uma consulta a 20/09, **quando** o veterinário abre o histórico, **então** a ordem é 20/09, 10/05, 03/02. |
+| RF25 | O sistema deve mostrar as alergias do animal antes de qualquer registo do histórico. Sem alergias, mostra "Alergias: não registadas". | H9, S2 | Must | **Dado** o Bobi com a alergia "penicilina", **quando** o veterinário abre o histórico, **então** "penicilina" aparece antes do primeiro registo. |
+| RF26 | O sistema deve mostrar cada adenda junto da nota original, com o autor e a data de cada uma. | H9, H12, S1 | Must | **Dada** uma nota de 01/03 com uma adenda de B de 02/03, **quando** se abre o histórico, **então** aparecem o texto original e, por baixo, a adenda com "B, 02/03". |
+
+### 3.5 UC5 Registar tutor e animal
+
+| ID | Requisito | Fonte | Prior. | Critério de aceitação |
+|----|-----------|-------|:------:|-----------------------|
+| RF27 | O sistema deve registar um tutor com nome e telefone obrigatórios; o telefone tem 9 dígitos. | H3, S3 | Must | **Quando** se grava um tutor sem telefone ou com "90000", **então** o sistema recusa e indica o campo. |
+| RF28 | O sistema deve registar um animal com um tutor, nome e espécie obrigatórios, e raça, data de nascimento, sexo, microchip e alergias opcionais. A data de nascimento não pode ser posterior a hoje. | H3, S3 | Must | **Dado** um tutor registado, **quando** se grava a Mia só com nome, espécie e tutor, **então** é aceite; **quando** falta o tutor, o nome ou a espécie, **então** é recusada com o campo indicado. **Dado** que hoje é 09/03/2027, **quando** se indica o nascimento a 10/03/2027, **então** é recusada. |
+| RF29 | O sistema deve aceitar o microchip só com exatamente 15 dígitos. | H3 | Must | **Quando** se indica um microchip com 14 ou 16 dígitos, ou com uma letra, **então** o sistema recusa. |
+| RF30 | O sistema deve recusar um microchip que já pertença a outro animal, indicando esse animal. | H3 | Must | **Dado** o Bobi com o microchip `900000000000001`, **quando** se regista a Mia com o mesmo número, **então** o sistema recusa e indica o Bobi. |
+| RF31 | Ao registar uma urgência de um animal não registado, o sistema deve permitir um registo mínimo: nome e telefone do tutor, nome e espécie do animal. | H5, S3 | Must | **Dado** um animal sem registo, **quando** a rececionista regista a urgência com esses quatro dados, **então** o tutor e o animal ficam registados e a urgência fica *Aguarda triagem*. |
+
+### 3.6 Transversal
+
+| ID | Requisito | Fonte | Prior. | Critério de aceitação |
+|----|-----------|-------|:------:|-----------------------|
+| RF32 | O sistema deve pedir o perfil à entrada (rececionista, enfermeiro, veterinário, diretora) e permitir só as ações desse perfil, segundo a tabela abaixo. | H10, S1, S4 | Should | **Dado** o perfil rececionista, **quando** abre uma urgência, **então** a ação "atribuir nível" não aparece; se for pedida, o sistema recusa. |
+
+| Ação | Rececionista | Enfermeiro | Veterinário e diretora |
+|------|:---:|:---:|:---:|
+| Marcar, reagendar, cancelar, marcar falta (RF01, RF08–RF10) | ● | | |
+| Registar tutor, animal e chegada de urgência (RF11, RF27–RF31) | ● | | |
+| Ver a agenda (RF06) | ● | ● | ● |
+| Atribuir nível de triagem (RF12) | | ● | ● |
+| Atender urgência, iniciar consulta, nota e adenda (RF15, RF18–RF23) | | | ● |
+| Ver o histórico (RF24–RF26) | | ● | ● |
+
+Sem autenticação real (fora do âmbito, ver [visão](visao.md#62-fora-do-âmbito)), o perfil organiza o trabalho mas não impede alguém de escolher outro perfil à entrada.
