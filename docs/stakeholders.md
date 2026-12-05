@@ -121,7 +121,7 @@ O conflito **C1** é o mais importante: decide a regra de encaixe das urgências
 | S3 Rececionistas *(simuladas com personas)* | Cenários de marcação ao telefone usados como testes de aceitação | Na escrita dos casos de teste (E3) | Operacional | RT — Miguel Cruz |
 | S6 Reguladores | Documentação: requisitos não funcionais de rastreabilidade e privacidade | Uma vez, no E2; revista se houver pedido de mudança | Legal e formal | PO — Diogo Consciência |
 | S7 Suporte informático | README com instruções de execução | No E4 | Técnica | RR — André Fernandes |
-| S9 Equipa | Canal de chat do grupo; GitHub (issues, pull requests); reunião curta | Mensagem diária nos sprints de construção e duas vezes por semana nos sprints de especificação (Daily Scrum, ver [processo.md](processo.md#32-eventos)); reunião no início e no fim de cada sprint | Técnica | SM — Wilson Amorim |
+| S9 Equipa | Reunião por Google Meet ou Discord; grupo de WhatsApp; GitHub (pull requests a partir do E2) | Reunião uma vez por semana, ao fim de semana; WhatsApp durante a semana (ver [processo.md](processo.md#31-a-semana)) | Técnica | SM — Wilson Amorim |
 | S10 Fornecedores de IA | Páginas de estado e condições de uso das ferramentas | Quando houver falha ou mudança | Técnica | SM — Wilson Amorim |
 
 As responsabilidades da equipa estão definidas em [processo.md](processo.md#5-responsabilidades-na-scrum-team).

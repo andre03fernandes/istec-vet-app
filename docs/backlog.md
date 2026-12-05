@@ -9,7 +9,7 @@
 
 > **No fim do semestre, a receção e a equipa clínica da Clínica Veterinária Quatro Patas conseguem marcar consultas sem sobreposições por veterinário, ordenar as urgências por prioridade de triagem e consultar o histórico clínico de cada animal sem que nenhum registo fechado possa ser apagado. Tudo isto em 3 a 5 casos de uso testados de ponta a ponta.**
 
-O Product Goal é o compromisso do Product Backlog (Scrum Guide 2020). Cada história abaixo contribui para ele; uma história que não contribui fica *Won't*. Resume os objetivos OB1 a OB5 da [visão](visao.md#4-objetivos-smart).
+O Product Goal é o objetivo de todo o backlog. Cada história abaixo contribui para ele; uma história que não contribui fica *Won't*. Resume os objetivos OB1 a OB5 da [visão](visao.md#4-objetivos-smart).
 
 ## 2. Como ordenámos
 
@@ -194,7 +194,7 @@ Se o tempo apertar, o UC5 pode ficar reduzido aos dados de demonstração (T02),
 
 ## 9. Manutenção do backlog
 
-- O PO reordena o backlog no Sprint Planning, com base no feedback do docente na Sprint Review e no registo de riscos.
+- O PO reordena o backlog na reunião semanal, com base no feedback do docente e no registo de riscos.
 - Uma história proposta pela IA só entra se o PO a aceitar e se tiver um stakeholder da análise. Se for rejeitada, fica registada, com a razão, na secção de requisitos rejeitados do E2.
 - Na defesa, cada elemento tem de saber explicar porque é que cada história está no backlog e naquela posição: a secção 2 e a coluna Stakeholder servem para isso.
 - Quando chegar o pedido de mudança, entra como história nova no topo do sprint 2, com análise de impacto feita a partir da matriz de rastreabilidade.
