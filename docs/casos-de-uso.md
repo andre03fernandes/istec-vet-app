@@ -56,3 +56,30 @@ flowchart LR
 ```
 
 Só há uma relação entre casos de uso, porque só esta tem sentido. Quando chega uma urgência de um animal sem registo, o registo mínimo (UC5) entra no UC2, no ponto de extensão "animal não registado". Não usámos «include»: nenhum comportamento se repete em mais do que um caso de uso.
+
+## 3. Descrições
+
+### UC1 · Marcar consulta
+
+| Campo | Conteúdo |
+|-------|----------|
+| **Objetivo** | Marcar uma consulta numa hora em que o veterinário está livre, sem sobreposições. |
+| **Atores** | Principal: Rececionista. Secundário: Veterinário (recebe a agenda do dia). |
+| **Pré-condições** | Perfil rececionista. O animal está registado (UC5). |
+| **Fluxo principal** | 1. A rececionista abre a agenda do dia do veterinário (RF06).<br/>2. Indica o animal, o veterinário, o tipo e a data e hora de início (RF01).<br/>3. O sistema calcula a hora de fim pela duração do tipo (RF02).<br/>4. O sistema verifica o horário da clínica, se a hora já passou e se há sobreposição (RF03–RF05).<br/>5. O sistema regista a consulta como *Marcada* e mostra-a na agenda. |
+| **Fluxos alternativos** | 4a. Há sobreposição: o sistema recusa e indica a consulta em conflito; volta ao passo 2.<br/>4b. Fora do horário ou no passado: o sistema recusa e explica porquê; volta ao passo 2.<br/>2a. Reagendar: a rececionista escolhe uma consulta *Marcada* e indica a nova data, hora ou veterinário; segue no passo 3 (RF09).<br/>2b. Cancelar: a consulta passa a *Cancelada*, fica assinalada na agenda e liberta a vaga (RF08).<br/>2c. Falta: depois da hora de início, a consulta passa a *Falta* (RF10). |
+| **Pós-condições** | A consulta está *Marcada*, dentro do horário e sem sobreposição com outra do mesmo veterinário. |
+| **Requisitos** | RF01–RF10, RF32 · RNF01, RNF03, RNF07, RNF08 |
+
+### UC2 · Gerir urgência
+
+| Campo | Conteúdo |
+|-------|----------|
+| **Objetivo** | Atender primeiro os casos mais graves, sem desorganizar a agenda. |
+| **Atores** | Rececionista (regista a chegada), Enfermeiro ou Veterinário (triagem), Veterinário (atende). |
+| **Pré-condições** | O animal está registado, ou é registado no momento (extensão do UC5). |
+| **Ponto de extensão** | "Animal não registado", no passo 1. |
+| **Fluxo principal** | 1. A rececionista regista a chegada, com o animal e o motivo. O sistema guarda a hora e o estado *Aguarda triagem* (RF11).<br/>2. O enfermeiro atribui o nível de triagem, de 1 a 3 (RF12, RF13).<br/>3. O sistema coloca a urgência na fila, por nível e hora de chegada (RF14).<br/>4. Um veterinário livre escolhe "atender a próxima". A primeira da fila passa a *Em atendimento* com ele (RF15).<br/>5. O veterinário regista a nota da urgência (como no UC3). Quando a fecha, a urgência fica *Concluída* (RF21). |
+| **Fluxos alternativos** | 1a. O animal não está registado: o UC5 estende com o registo mínimo (RF31) e o fluxo continua no passo 1.<br/>2a. O perfil rececionista tenta atribuir o nível: o sistema recusa (RF12).<br/>4a. A fila está vazia: o sistema indica que não há urgências à espera (RF15).<br/>4b. Chega a hora de uma consulta *Marcada* do veterinário durante o atendimento: a consulta fica assinalada como *Atrasada*. Nenhuma consulta muda de hora nem de veterinário (RF16, RF17). |
+| **Pós-condições** | A urgência está *Em atendimento* ou *Concluída*, com o veterinário que a atendeu. A agenda não foi alterada. |
+| **Requisitos** | RF11–RF17, RF21, RF31, RF32 · RNF07, RNF08 |
