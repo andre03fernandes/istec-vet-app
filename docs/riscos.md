@@ -184,7 +184,7 @@ As fraquezas e ameaças alimentaram o registo; as forças e oportunidades estão
 
 | Quando | O quê | Quem |
 |--------|-------|------|
-| Sprint Planning (início de cada sprint) | Rever probabilidade e impacto de todos os riscos; fechar os que já não se aplicam; acrescentar novos | Equipa (SM conduz) |
+| Reunião semanal | Rever probabilidade e impacto de todos os riscos; fechar os que já não se aplicam; acrescentar novos | Equipa (SM conduz) |
 | Em cada entrega (E2, E3, E4) | Verificar os gatilhos de R01, R05, R06, R08, R12 | Dono de cada risco |
 | Revisão de cada pull request | Checklist da [Definition of Done](dod.md): dados fictícios (R03), sem `DateTime.Now` (R07), pacotes verificados (R02), testes antes do código (R06), revisor sabe explicar (R04), sem SQL montado por concatenação (R15), licenças dos pacotes (R16) | Revisor |
 | 14/01/2027 | Ponto de controlo do R09: o sprint 1 está fechado? | SM |
