@@ -98,3 +98,24 @@ O E1 deixou estes pontos em aberto. Ficaram decididos assim, antes de escrever o
 | Ver o histórico (RF24–RF26) | | ● | ● |
 
 Sem autenticação real (fora do âmbito, ver [visão](visao.md#62-fora-do-âmbito)), o perfil organiza o trabalho mas não impede alguém de escolher outro perfil à entrada.
+
+## 4. Requisitos não funcionais
+
+A origem segue a classificação de Sommerville (sessão 5). Cada RNF tem uma métrica e mede-se nos dados de demonstração fictícios (item T02 do backlog).
+
+| ID | Requisito | Origem | Fonte | Critério de aceitação |
+|----|-----------|--------|-------|-----------------------|
+| RNF01 | O sistema deve responder a uma marcação, incluindo a verificação de sobreposição, em 1 segundo ou menos em 95% dos pedidos, com 1 ano de agenda (cerca de 11 000 consultas). | Produto · eficiência | S3 (marca ao telefone) | Em 200 marcações sobre os dados de 1 ano, pelo menos 190 respondem em 1 s ou menos. |
+| RNF02 | O sistema deve abrir o histórico de um animal com 100 registos em 2 segundos ou menos em 95% dos pedidos. | Produto · eficiência | S2 (abre o histórico antes de chamar o tutor) | Em 50 aberturas do histórico de um animal com 100 registos, pelo menos 48 demoram 2 s ou menos. |
+| RNF03 | O sistema deve aceitar só uma de duas marcações feitas ao mesmo tempo para o mesmo veterinário e a mesma hora. | Produto · fiabilidade | P1, S3 (duas rececionistas a marcar ao mesmo tempo) | Em 100 repetições de 2 pedidos simultâneos para A às 10h00, fica exatamente 1 consulta gravada nas 100. |
+| RNF04 | O sistema não deve perder nenhuma consulta, nota fechada ou adenda quando é reiniciado. | Produto · fiabilidade | S6, P4 | Com 30 consultas, 50 notas fechadas e 20 adendas, depois de reiniciar o sistema os 100 registos estão iguais. |
+| RNF05 | O sistema não deve escrever o nome nem o telefone dos tutores nos registos técnicos (logs). | Externo · legislativo (RGPD) | S6 | Depois de uma sessão de teste com 20 tutores, a pesquisa dos 20 nomes e telefones nos logs dá 0 resultados. |
+| RNF06 | Os dados de demonstração devem ser só fictícios: nomes inventados e telefones no intervalo 900 000 000 a 900 000 999, reservado pelo grupo para dados fictícios. | Externo · ético (risco R03) | S6 | Todos os telefones do ficheiro de demonstração estão no intervalo, e o ficheiro foi revisto no pull request por um elemento que não o escreveu. |
+| RNF07 | Marcar uma consulta para um animal registado deve pedir no máximo 4 campos obrigatórios (animal, veterinário, tipo, data e hora); registar a chegada de uma urgência de um animal registado, no máximo 2 (animal, motivo). | Produto · usabilidade | S3 ("com o telefone na mão") | A contagem dos campos obrigatórios nos dois formulários dá 4 e 2, ou menos. |
+| RNF08 | O sistema deve apresentar os ecrãs em português europeu, com datas no formato dd/mm/aaaa e horas no formato de 24 horas. | Organizacional · operacional | S1 a S4 | Na revisão dos ecrãs de UC1 a UC5, 100% cumprem. |
+
+## 5. Verificação feita
+
+- Cada requisito foi passado pela checklist da IEEE 830 (sessão 6): correto, não ambíguo, completo, consistente, classificado, verificável, modificável e rastreável.
+- Procurámos as palavras vagas da sessão 5 ("rápido", "fácil", "intuitivo", "amigável", "eficiente", "robusto", "seguro", "flexível", "adequado", "sempre", "etc.", "e/ou", "se possível"). Não há nenhuma nos requisitos.
+- Os 32 RF e os 8 RNF têm uma fonte e um caso de uso na [matriz](rastreabilidade.md).
