@@ -3,7 +3,7 @@
 > E1 · Parte 5. Product Goal, histórias de utilizador ordenadas, prioridade MoSCoW, tamanho e critérios de aceitação.
 > Formato das histórias: **Como** \<tipo de utilizador\>, **quero** \<objetivo\>, **para** \<benefício\>.
 > Formato dos critérios: **Dado** um contexto, **quando** acontece uma ação, **então** espera-se um resultado.
-> No E2, as histórias do topo passam a requisitos numerados, com critérios de aceitação verificáveis.
+> No E2, as histórias H1 a H13 passaram a requisitos numerados, com critérios de aceitação verificáveis (ver [requisitos.md](requisitos.md)).
 
 ## 1. Product Goal
 
@@ -45,7 +45,7 @@ Na primeira versão do backlog, "marcar consulta" era uma só história G: junta
 
 A coluna **Stakeholder** liga cada história a quem a pede, com os IDs de [stakeholders.md](stakeholders.md#1-identificação). Uma história sem stakeholder não entra no backlog.
 
-A coluna **Critérios** segue o modelo do docente (sessão 4): indica **quantos critérios de aceitação** a história tem e **se já estão escritos**. Por exemplo, "5, escritos" quer dizer que a história tem 5 critérios no formato Dado/quando/então, na [secção 5](#5-critérios-de-aceitação). As histórias *Should* e *Could* ficam com os critérios "por escrever": são escritos no E2, quando a história subir no backlog.
+A coluna **Critérios** segue o modelo do docente (sessão 4): indica **quantos critérios de aceitação** a história tem e **se já estão escritos**. Por exemplo, "5, escritos" quer dizer que a história tem 5 critérios no formato Dado/quando/então, na [secção 5](#5-critérios-de-aceitação). As *Should* H10 a H13 têm os critérios nos requisitos do E2 (a coluna indica quais). As restantes ficam com os critérios "por escrever" até subirem no backlog.
 
 | Ordem | ID | Épico | História | Stakeholder | Prioridade | Tamanho | Critérios |
 |:-----:|----|-------|----------|-------------|:----------:|:-------:|-----------|
@@ -58,20 +58,20 @@ A coluna **Critérios** segue o modelo do docente (sessão 4): indica **quantos 
 | 7 | H7 | EP3 | Como **veterinário**, quero **atender a próxima urgência da fila**, para que **os casos mais graves sejam vistos primeiro**. | S2 | Must | M | 2, escritos |
 | 8 | H8 | EP4 | Como **veterinário**, quero **registar a nota clínica de uma consulta e fechá-la**, para que **fique no histórico do animal e já não possa ser alterada**. | S2, S1, S6 | Must | M | 5, escritos |
 | 9 | H9 | EP4 | Como **veterinário**, quero **ver o histórico cronológico de um animal, com as alergias em destaque**, para **decidir o tratamento com toda a informação**. | S2, S4 | Must | M | 3, escritos |
-| 10 | H10 | EP5 | Como **funcionário da clínica**, quero **escolher o meu perfil ao entrar** (rececionista, enfermeiro, veterinário, diretora), para **ver só as ações que o meu perfil pode fazer**. | S1, S4 | Should | P | Por escrever (E2) |
-| 11 | H11 | EP2 | Como **rececionista**, quero **cancelar ou reagendar uma consulta**, para **libertar a vaga quando o tutor não pode vir**. | S3, S5 | Should | M | Por escrever (E2) |
-| 12 | H12 | EP4 | Como **veterinário**, quero **acrescentar uma adenda a uma nota fechada**, para **corrigir um registo sem apagar o original**. | S2, S6 | Should | P | Por escrever (E2) |
-| 13 | H13 | EP2 | Como **rececionista**, quero **marcar falta quando o tutor não aparece**, para que **a consulta não fique "marcada" para sempre**. | S3, S1 | Should | P | Por escrever (E2) |
-| 14 | H14 | EP1 | Como **rececionista**, quero **pesquisar um animal pelo nome, pelo nome do tutor ou pelo microchip**, para **encontrar a ficha depressa, com o telefone na mão**. | S3 | Should | P | Por escrever (E2) |
-| 15 | H15 | EP2 | Como **rececionista**, quero que **o sistema proponha a próxima vaga livre do veterinário habitual do animal**, para **marcar mais depressa e manter o mesmo veterinário** (conflito C4). | S5, S3 | Should | M | Por escrever (E2) |
-| 16 | H16 | EP2 | Como **diretora clínica**, quero **reservar blocos de urgência por veterinário e por dia**, para **equilibrar a ocupação da agenda com a capacidade de resposta a urgências** (conflito C1). | S1, S2 | Could | M | Por escrever (E2) |
-| 17 | H17 | EP2 | Como **diretora clínica**, quero **definir o horário de trabalho de cada veterinário**, para que **só se marquem consultas dentro desse horário**. | S1 | Could | M | Por escrever (E2) |
-| 18 | H18 | EP2 | Como **diretora clínica**, quero **ver a agenda de todos os veterinários num dia**, para **acompanhar a ocupação da clínica**. | S1 | Could | P | Por escrever (E2) |
-| 19 | H19 | EP4 | Como **veterinário**, quero **registar uma vacina com a data da próxima dose**, para **saber quando o animal deve voltar**. | S2, S5 | Could | P | Por escrever (E2) |
+| 10 | H10 | EP5 | Como **funcionário da clínica**, quero **escolher o meu perfil ao entrar** (rececionista, enfermeiro, veterinário, diretora), para **ver só as ações que o meu perfil pode fazer**. | S1, S4 | Should | P | No E2: RF32 |
+| 11 | H11 | EP2 | Como **rececionista**, quero **cancelar ou reagendar uma consulta**, para **libertar a vaga quando o tutor não pode vir**. | S3, S5 | Should | M | No E2: RF08, RF09 |
+| 12 | H12 | EP4 | Como **veterinário**, quero **acrescentar uma adenda a uma nota fechada**, para **corrigir um registo sem apagar o original**. | S2, S6 | Should | P | No E2: RF23 |
+| 13 | H13 | EP2 | Como **rececionista**, quero **marcar falta quando o tutor não aparece**, para que **a consulta não fique "marcada" para sempre**. | S3, S1 | Should | P | No E2: RF10 |
+| 14 | H14 | EP1 | Como **rececionista**, quero **pesquisar um animal pelo nome, pelo nome do tutor ou pelo microchip**, para **encontrar a ficha depressa, com o telefone na mão**. | S3 | Should | P | Por escrever |
+| 15 | H15 | EP2 | Como **rececionista**, quero que **o sistema proponha a próxima vaga livre do veterinário habitual do animal**, para **marcar mais depressa e manter o mesmo veterinário** (conflito C4). | S5, S3 | Should | M | Por escrever |
+| 16 | H16 | EP2 | Como **diretora clínica**, quero **reservar blocos de urgência por veterinário e por dia**, para **equilibrar a ocupação da agenda com a capacidade de resposta a urgências** (conflito C1). | S1, S2 | Could | M | Por escrever |
+| 17 | H17 | EP2 | Como **diretora clínica**, quero **definir o horário de trabalho de cada veterinário**, para que **só se marquem consultas dentro desse horário**. | S1 | Could | M | Por escrever |
+| 18 | H18 | EP2 | Como **diretora clínica**, quero **ver a agenda de todos os veterinários num dia**, para **acompanhar a ocupação da clínica**. | S1 | Could | P | Por escrever |
+| 19 | H19 | EP4 | Como **veterinário**, quero **registar uma vacina com a data da próxima dose**, para **saber quando o animal deve voltar**. | S2, S5 | Could | P | Por escrever |
 
 **Totais:** 9 histórias *Must* (5 M e 4 P), o objetivo do sprint 1 · 6 *Should*, que entram no sprint 1 pela ordem acima se houver capacidade · 4 *Could*.
 
-H16 está como *Could*, mas **pode subir a Must** se, no E2, a regra das urgências escolhida for "blocos reservados" (ver R08 e conflito C1).
+H16 continua *Could*: no E2, a regra das urgências escolhida não usa blocos reservados (decisão D1 em [requisitos.md](requisitos.md#2-decisões-fechadas-no-e2)). H14 a H19 ficam no backlog, sem requisitos nesta versão (D7).
 
 ### 4.1 Won't (não desta vez)
 
@@ -90,7 +90,7 @@ Ficam registadas para que a IA, e o grupo, não as voltem a propor. Correspondem
 
 Escrevemos critérios para todas as histórias *Must*. As **três mais importantes**, uma por cada dificuldade do domínio indicada no enunciado (agenda por veterinário, urgências, histórico), são **H1**, **H6** e **H8**; foram escritas primeiro e com mais detalhe. As regras de negócio aparecem aqui como critérios testáveis, com valores concretos.
 
-Valores usados nos exemplos (fictícios, a confirmar no E2): a clínica funciona de segunda a sábado, das 9h00 às 20h00; a consulta geral dura 30 minutos e a vacinação 20 minutos.
+Valores usados nos exemplos (fictícios, confirmados no E2: decisões D2 e D6): a clínica funciona de segunda a sábado, das 9h00 às 20h00; a consulta geral dura 30 minutos e a vacinação 20 minutos.
 
 ### H1 — Marcar consulta sem sobreposição · *uma das 3 mais importantes*
 
@@ -119,7 +119,7 @@ Valores usados nos exemplos (fictícios, a confirmar no E2): a clínica funciona
 1. **Dado** que o veterinário A tem consultas às 15h00, 9h30 e 11h00 de hoje e uma às 10h00 de amanhã, **quando** abre a agenda de hoje, **então** vê só as três de hoje, pela ordem 9h30, 11h00, 15h00.
 2. **Dado** que o veterinário B tem uma consulta às 10h00 de hoje, **quando** o veterinário A abre a sua agenda de hoje, **então** essa consulta não aparece.
 
-Fica para o E2 decidir se as consultas canceladas aparecem assinaladas ou ocultas.
+Decidido no E2: as consultas canceladas aparecem assinaladas (D4, RF06).
 
 ### H5 — Registar chegada de urgência
 
@@ -138,7 +138,7 @@ Fica para o E2 decidir se as consultas canceladas aparecem assinaladas ou oculta
 1. **Dado** a fila U2 (nível 1), U1 (nível 2), **quando** o veterinário A escolhe "atender a próxima", **então** U2 passa a *Em atendimento* com o veterinário A e sai da fila.
 2. **Dado** que a fila está vazia, **quando** o veterinário escolhe "atender a próxima", **então** o sistema indica que não há urgências à espera.
 
-O efeito de uma urgência nas consultas já marcadas depende da regra de encaixe, que só fica fechada no E2 (R08). Até lá, H7 não cumpre a Definition of Ready e não entra num sprint de construção.
+A regra de encaixe ficou fechada no E2 (D1): a urgência não mexe na agenda e as consultas atingidas ficam assinaladas como *Atrasada* (RF16, RF17). Com isso, H7 cumpre a Definition of Ready.
 
 ### H8 — Nota clínica · *uma das 3 mais importantes*
 
@@ -180,7 +180,7 @@ Não são histórias de utilizador (não têm um stakeholder que os peça), mas 
 
 ## 8. Candidatos aos 3 a 5 casos de uso a implementar
 
-A seleção final é feita no E2. A proposta inicial cobre as três dificuldades do domínio (agenda por veterinário, urgências e histórico):
+Confirmados no E2: são os cinco, descritos em [casos-de-uso.md](casos-de-uso.md). Cobrem as três dificuldades do domínio (agenda por veterinário, urgências e histórico):
 
 | Caso de uso | Histórias | Dificuldade do domínio coberta |
 |-------------|-----------|--------------------------------|
