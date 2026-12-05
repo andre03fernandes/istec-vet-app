@@ -101,15 +101,15 @@ Distinguimos necessidades **explícitas** (o stakeholder pede-as) de **implícit
 
 ## 5. Conflitos previsíveis
 
-| # | Entre | Conflito | Como propomos resolver (a fechar no E2) |
+| # | Entre | Conflito | Como resolvemos (fechado no E2) |
 |---|-------|----------|----------------------------------------|
-| C1 | **S2 Veterinários** vs. **S1 Diretora clínica** | Os veterinários querem **vagas livres na agenda** para absorver urgências sem atrasar o dia; a diretora quer a **agenda o mais cheia possível**, porque cada vaga vazia é receita perdida. | Regra de negócio configurável: o sistema permite reservar *N* blocos de urgência por veterinário e por dia (valor por omissão a decidir com o docente). Fica registado como regra, para poder mudar sem mudar código. |
-| C2 | **S2 Veterinários** vs. **S6 Reguladores / S1** | Os veterinários querem **corrigir livremente** uma nota já escrita (gralhas, dados esquecidos); a rastreabilidade exige que o **registo original não se perca**. | A nota fica editável enquanto está aberta. Depois de fechada, só aceita adendas, com autor e data. O histórico mostra a nota original e as adendas. |
-| C3 | **S3 Rececionistas** vs. **S4 Enfermeiros** | Quem decide o **nível de triagem**? A receção é quem recebe o animal, mas a classificação é um ato clínico. | A receção regista a chegada com o estado "aguarda triagem". Só um perfil clínico (enfermeiro ou veterinário) atribui o nível. |
-| C4 | **S5 Tutores** vs. **S1 Diretora clínica** | O tutor quer **sempre o mesmo veterinário**; a clínica quer distribuir a carga. | Ao marcar, o sistema propõe primeiro a próxima vaga do veterinário habitual do animal, mas permite escolher outro. |
+| C1 | **S2 Veterinários** vs. **S1 Diretora clínica** | Os veterinários querem **vagas livres na agenda** para absorver urgências sem atrasar o dia; a diretora quer a **agenda o mais cheia possível**, porque cada vaga vazia é receita perdida. | No E1 propusemos blocos de urgência reservados. No E2 escolhemos uma regra mais simples (decisão D1): a urgência não mexe na agenda, o veterinário que fica livre atende a próxima da fila e as consultas atingidas ficam assinaladas como *Atrasada* (RF15–RF17). Os blocos reservados (H16) ficam *Could*. |
+| C2 | **S2 Veterinários** vs. **S6 Reguladores / S1** | Os veterinários querem **corrigir livremente** uma nota já escrita (gralhas, dados esquecidos); a rastreabilidade exige que o **registo original não se perca**. | A nota fica editável enquanto está aberta. Depois de fechada, só aceita adendas, com autor e data. O histórico mostra a nota original e as adendas (RF20–RF23, RF26). |
+| C3 | **S3 Rececionistas** vs. **S4 Enfermeiros** | Quem decide o **nível de triagem**? A receção é quem recebe o animal, mas a classificação é um ato clínico. | A receção regista a chegada com o estado "aguarda triagem". Só um perfil clínico (enfermeiro ou veterinário) atribui o nível (RF11, RF12). |
+| C4 | **S5 Tutores** vs. **S1 Diretora clínica** | O tutor quer **sempre o mesmo veterinário**; a clínica quer distribuir a carga. | Adiado. Propor a vaga do veterinário habitual é a H15 (*Should*), que fica sem requisito nesta versão (D7). A rececionista escolhe o veterinário ao marcar (RF01). |
 | C5 | **S9 Equipa** vs. **S8 Docente** | A equipa (e a IA, que tende a acrescentar funcionalidades) é tentada a fazer **mais funcionalidades**; o docente valoriza **um sistema pequeno, testado e coerente**. | Lista de exclusões em [visao.md](visao.md#62-fora-do-âmbito), incluída em todos os prompts. Histórias "Won't" no backlog. |
 
-O conflito **C1** é o mais importante: decide a regra de encaixe das urgências, que é a maior dificuldade do domínio (ver risco R08).
+O conflito **C1** é o mais importante: decide a regra de encaixe das urgências, que é a maior dificuldade do domínio (ver risco R08). Ficou fechado no E2, com a decisão D1 de [requisitos.md](requisitos.md#2-decisões-fechadas-no-e2).
 
 ## 6. Estratégia de comunicação e envolvimento
 
