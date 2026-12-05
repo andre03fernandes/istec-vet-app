@@ -30,13 +30,22 @@ Toda a documentação está em `docs/`, em Markdown, com os diagramas em Mermaid
 | 5 | Product backlog inicial: Product Goal, histórias priorizadas (MoSCoW e tamanho) e critérios de aceitação | [docs/backlog.md](docs/backlog.md) |
 | 6 | Definition of Done da equipa | [docs/dod.md](docs/dod.md) |
 
+### E2 — Requisitos e casos de uso (entrega: 06/12/2026)
+
+| # | Parte | Documento |
+|---|-------|-----------|
+| 1 | Requisitos funcionais e não funcionais, numerados, com critérios de aceitação | [docs/requisitos.md](docs/requisitos.md) |
+| 2 | Diagrama e descrição dos 5 casos de uso a implementar | [docs/casos-de-uso.md](docs/casos-de-uso.md) |
+| 3 | Matriz de rastreabilidade inicial (requisito → caso de uso) | [docs/rastreabilidade.md](docs/rastreabilidade.md) |
+| 4 | Requisitos propostos pela IA rejeitados ou reescritos, com a razão | [docs/requisitos-rejeitados.md](docs/requisitos-rejeitados.md) |
+| 5 | Diário de engenharia (interações com a IA) | [docs/diario-engenharia.md](docs/diario-engenharia.md) |
+
 ### Próximas entregas
 
 | Entrega | Prazo | Onde vai ficar |
 |---------|-------|----------------|
-| E2 — Requisitos e casos de uso | 06/12/2026 | `docs/requisitos.md`, `docs/casos-de-uso.md`, `docs/rastreabilidade.md` |
-| E3 — Design e plano de testes | 10/01/2027 | `docs/arquitetura.md`, `docs/adr/`, `docs/plano-testes.md`, versão final de `docs/dod.md` |
-| E4 — Sistema final | 22/01/2027 | código, testes, `docs/defeitos-ia.md`, `docs/diario-engenharia.md`, análise de impacto do pedido de mudança |
+| E3 — Design e plano de testes | 10/01/2027 | `docs/arquitetura.md`, `docs/adr/`, `docs/plano-testes.md`, versão final de `docs/dod.md`, rastreabilidade atualizada |
+| E4 — Sistema final | 22/01/2027 | código, testes, `docs/defeitos-ia.md`, diário de engenharia dos sprints, análise de impacto do pedido de mudança |
 
 Os nomes dos ficheiros das próximas entregas podem mudar se o docente indicar outros nas aulas, como aconteceu no E1.
 
@@ -63,7 +72,7 @@ Declaração exigida pelo enunciado: que ferramentas de IA usamos e para quê.
 
 **Ferramenta gratuita para os quatro elementos: GitHub Copilot** (plano Free, ou Pro através do GitHub Education), como pede o enunciado. Se o Claude Code ficar indisponível ou sem quota, o trabalho continua com o Copilot (risco R10, [docs/riscos.md](docs/riscos.md)).
 
-**Como usamos a IA:** a IA propõe e o grupo decide. Os testes são desenhados pelo grupo antes de o código ser gerado; todo o código gerado é lido e revisto por outro elemento antes de entrar em `main` (ver a [Definition of Done](docs/dod.md)). Nos sprints de construção, as interações relevantes, e o que foi aceite, alterado ou rejeitado, ficam no diário de engenharia (E4). Não colocamos dados pessoais reais, chaves de API ou palavras-passe nos prompts.
+**Como usamos a IA:** a IA propõe e o grupo decide. Os testes são desenhados pelo grupo antes de o código ser gerado; todo o código gerado é lido e revisto por outro elemento antes de entrar em `main` (ver a [Definition of Done](docs/dod.md)). As interações relevantes, e o que foi aceite, alterado ou rejeitado, ficam no [diário de engenharia](docs/diario-engenharia.md), desde o E2. Não colocamos dados pessoais reais, chaves de API ou palavras-passe nos prompts.
 
 ## Como executar
 
