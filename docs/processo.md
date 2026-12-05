@@ -1,7 +1,8 @@
 # Modelo de processo
 
 > E1 · Parte 4. Que modelo de processo seguimos, porquê e comparado com que alternativas.
-> Baseado nos modelos da sessão 3 (cascata, evolutivo, prototipagem, RAD, iterativo e incremental, espiral) e nas metodologias da sessão 4 (Manifesto Ágil, Scrum segundo o Scrum Guide 2020, XP e RUP).
+> Baseado nos modelos da sessão 3 (cascata, evolutivo, prototipagem, RAD, iterativo e incremental, espiral) e nas metodologias da sessão 4 (Scrum, XP e RUP).
+> Revisto depois do feedback do E1 (issue #1): a secção 3 descreve o que a equipa faz de facto.
 
 ## 1. O que no nosso contexto condiciona a escolha
 
@@ -14,7 +15,7 @@ Nenhum modelo é melhor por si só: a escolha depende da adequação ao projeto 
 | F3 | **O pedido de mudança é certo**, não uma hipótese: chega na aula de 21/01 (turma A, sessão 11) e o E4 fecha a 22/01. Sobra 1 dia (risco R09). | O processo tem de aceitar mudança no fim sem refazer tudo: incrementos pequenos, rastreabilidade e testes de regressão automáticos. |
 | F4 | **Requisitos parcialmente estáveis.** A agenda e a ficha clínica são bem conhecidas; a regra de encaixe das urgências não está definida (risco R08). | A maior parte pode ser especificada à cabeça; a parte incerta precisa de clarificação, com um protótipo descartável. |
 | F5 | **Entregas documentais com datas fixas** (E1 a 22/11, E2 a 06/12, E3 a 10/01), que valem 50% do projeto. | O processo tem de produzir documentação, não só código. Um modelo que sacrifica a documentação perde metade da nota. |
-| F6 | **Equipa de 4 alunos do regime pós-laboral (turma A)**, com aula à quinta-feira das 20h00 às 24h00 e tempo parcial, sem experiência de gestão de risco formal. | O processo tem de ser leve: poucos eventos e poucas responsabilidades, compatíveis com o horário. |
+| F6 | **Equipa de 4 alunos do regime pós-laboral (turma A)**, com aula à quinta-feira das 20h00 às 24h00, trabalho durante o dia e tempo parcial, sem experiência de gestão de risco formal. Só conseguimos juntar-nos uma vez por semana, ao fim de semana. | O processo tem de ser leve: uma reunião por semana e poucas responsabilidades, compatíveis com o horário. |
 | F7 | **O "cliente" é o docente**, disponível uma vez por semana em aula. Não há utilizadores reais (rececionistas e veterinários são fictícios). | Feedback do cliente semanal, sim; workshops frequentes com utilizadores reais, não. |
 | F8 | **Calendário partido**: férias de 21/12 a 02/01 (não contam como tempo de projeto) e só cerca de 2,5 semanas de construção em janeiro. | A construção cabe em **dois sprints curtos**, como o enunciado prevê. |
 
@@ -33,7 +34,7 @@ flowchart LR
         S1["Sprint 1<br/>fecho do E3 + histórias Must<br/>teste → IA gera → revisão → merge"] --> S2["Sprint 2<br/>pedido de mudança<br/>impacto → alteração → regressão"]
     end
     ESP --> CON --> D["Defesa"]
-    D -. feedback do docente em cada Sprint Review .-> ESP
+    D -. feedback do docente em cada entrega .-> ESP
 ```
 
 Cada parte do modelo responde a um facto do contexto:
@@ -41,11 +42,11 @@ Cada parte do modelo responde a um facto do contexto:
 | Parte do modelo | Porquê (facto) |
 |-----------------|----------------|
 | **Sprints de especificação, um por entrega**, cada um revisto pelo docente antes do seguinte | F1 e F5: os testes têm de existir antes do código e a documentação é avaliada por fases. Cada sprint produz um documento revisto que serve de entrada ao seguinte. Neste projeto, esses documentos são também **o prompt** dado à IA. |
-| **Sprints de construção com timebox curto** | F2 e F3: cada história é um incremento pequeno, testado e integrado. Quando chega o pedido de mudança, o sistema já está estável e coberto por testes. |
-| **Scrum** como enquadramento: Product Backlog ordenado, Sprint Goal, eventos com timebox e Definition of Done | F6 e F8: dá estrutura com poucos eventos. O backlog ordenado permite cortar âmbito pelo fundo se faltar tempo (R11). |
+| **Sprints de construção curtos** (2 dias a 3 semanas) | F2 e F3: cada história é um incremento pequeno, testado e integrado. Quando chega o pedido de mudança, o sistema já está estável e coberto por testes. |
+| **Scrum simplificado**: backlog ordenado pelo PO, um objetivo por sprint e Definition of Done, com uma reunião por semana em vez de eventos diários (secção 3) | F6 e F8: dá estrutura sem exigir mais do que uma reunião por semana. O backlog ordenado permite cortar âmbito pelo fundo se faltar tempo (R11). |
 | **Práticas do XP**: testes primeiro, integração contínua, pequenas entregas, desenho simples, revisão por pares | F1 e F2: são as práticas que controlam os defeitos da IA (R01, R04, R06). |
 | **Prototipagem descartável só para as urgências** | F4: só a regra das urgências está mal compreendida; um wireframe da fila de urgências serve para a fechar no E2 (R08). O protótipo não entra no produto. |
-| **Revisão do registo de riscos no Sprint Planning** (ideia da espiral) | Os riscos de IA mudam à medida que o código é gerado; o registo é revisto em cada sprint, sem a análise formal completa da espiral. |
+| **Revisão do registo de riscos na reunião semanal** (ideia da espiral) | Os riscos de IA mudam à medida que o código é gerado; o registo é revisto em cada sprint, sem a análise formal completa da espiral. |
 
 ## 3. Como trabalhamos
 
