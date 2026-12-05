@@ -83,3 +83,53 @@ Só há uma relação entre casos de uso, porque só esta tem sentido. Quando ch
 | **Fluxos alternativos** | 1a. O animal não está registado: o UC5 estende com o registo mínimo (RF31) e o fluxo continua no passo 1.<br/>2a. O perfil rececionista tenta atribuir o nível: o sistema recusa (RF12).<br/>4a. A fila está vazia: o sistema indica que não há urgências à espera (RF15).<br/>4b. Chega a hora de uma consulta *Marcada* do veterinário durante o atendimento: a consulta fica assinalada como *Atrasada*. Nenhuma consulta muda de hora nem de veterinário (RF16, RF17). |
 | **Pós-condições** | A urgência está *Em atendimento* ou *Concluída*, com o veterinário que a atendeu. A agenda não foi alterada. |
 | **Requisitos** | RF11–RF17, RF21, RF31, RF32 · RNF07, RNF08 |
+
+### UC3 · Registar consulta
+
+| Campo | Conteúdo |
+|-------|----------|
+| **Objetivo** | Deixar no histórico do animal o registo clínico da consulta, sem que possa ser apagado. |
+| **Atores** | Veterinário. |
+| **Pré-condições** | Uma consulta *Marcada* com este veterinário. |
+| **Fluxo principal** | 1. O veterinário inicia a consulta, que passa a *Em curso* (RF18).<br/>2. Abre a nota e regista o motivo, as observações, o diagnóstico e o tratamento. A nota fica *aberta* (RF19).<br/>3. Enquanto está aberta, só ele a pode alterar (RF20).<br/>4. Fecha a nota. O sistema verifica o diagnóstico e regista o autor e a data e hora (RF21).<br/>5. A nota fica *fechada* e a consulta fica *Concluída*. |
+| **Fluxos alternativos** | 1a. Outro veterinário tenta iniciar a consulta: o sistema recusa (RF18).<br/>3a. Outro veterinário tenta alterar a nota aberta: o sistema recusa (RF20).<br/>4a. Falta o diagnóstico: o sistema recusa e indica o campo; volta ao passo 3.<br/>5a. Mais tarde, é preciso corrigir: a nota fechada não se altera (RF22); qualquer veterinário acrescenta uma adenda, e o texto original fica igual (RF23). |
+| **Pós-condições** | A nota está fechada, com autor e data, e não pode ser alterada nem apagada. A consulta está *Concluída*. |
+| **Requisitos** | RF07, RF18–RF23, RF32 · RNF04, RNF08 |
+
+### UC4 · Consultar histórico do animal
+
+| Campo | Conteúdo |
+|-------|----------|
+| **Objetivo** | Decidir o tratamento com toda a informação do animal, com as alergias à vista. |
+| **Atores** | Veterinário, Enfermeiro. |
+| **Pré-condições** | O animal está registado. |
+| **Fluxo principal** | 1. O utilizador escolhe o animal.<br/>2. O sistema mostra as alergias, antes de qualquer registo (RF25).<br/>3. Mostra as consultas e urgências, da mais recente para a mais antiga, com data, veterinário, tipo e nota (RF24).<br/>4. Mostra cada adenda por baixo da nota original (RF26). |
+| **Fluxos alternativos** | 2a. O animal não tem alergias registadas: o sistema mostra "Alergias: não registadas" (RF25).<br/>1a. O perfil é rececionista: a ação não está disponível (RF32). |
+| **Pós-condições** | Nada muda: o caso de uso é só de leitura. |
+| **Requisitos** | RF24–RF26, RF32 · RNF02, RNF04, RNF08 |
+
+### UC5 · Registar tutor e animal
+
+| Campo | Conteúdo |
+|-------|----------|
+| **Objetivo** | Ter o tutor e o animal registados, para poder marcar consultas e registar urgências. |
+| **Atores** | Rececionista. |
+| **Pré-condições** | Perfil rececionista. |
+| **Fluxo principal** | 1. A rececionista regista o tutor, com nome e telefone (RF27).<br/>2. Regista o animal, com nome, espécie e os dados opcionais (RF28).<br/>3. Se indicar um microchip, o sistema verifica que tem 15 dígitos e que não pertence a outro animal (RF29, RF30).<br/>4. O animal fica associado ao tutor. |
+| **Fluxos alternativos** | 1a. O tutor já está registado: a rececionista escolhe-o e segue para o passo 2.<br/>2a. Falta um campo obrigatório: o sistema recusa e indica o campo.<br/>3a. O microchip é inválido ou já existe: o sistema recusa e, se existir, indica o animal que o tem. |
+| **Como extensão do UC2** | No ponto "animal não registado", só se pede o registo mínimo: nome e telefone do tutor, nome e espécie do animal (RF31). |
+| **Pós-condições** | O animal está registado, com um tutor. |
+| **Requisitos** | RF27–RF32 · RNF05, RNF06, RNF08 |
+
+## 4. Verificação feita
+
+Confrontámos o modelo com os seis erros frequentes da sessão 6:
+
+- **Nenhum caso de uso é só um passo.** Por exemplo, "verificar sobreposição" é o passo 4 do UC1, e não um caso de uso.
+- **Todos os nomes têm verbo e objeto.**
+- **Não há um caso de uso por operação de base de dados.**
+- **Os atores são papéis.**
+- **O diagrama não mostra a ordem dos passos.** A ordem está nas descrições.
+- **As descrições não falam de botões nem de ecrãs.**
+
+Cada caso de uso entrega algo de valor a um ator e tem uma pós-condição que diz quando terminou com sucesso.
