@@ -133,8 +133,8 @@ A coluna **IA** marca os riscos que nascem do uso de IA para gerar código ou te
 
 ### R10 — Ferramenta de IA indisponível ou sem quota (IA)
 
-- **Porque é concreto:** a ferramenta que usamos é o Claude (ver o README do repositório). O plano gratuito do claude.ai, que todos os elementos podem usar, tem limites de utilização que se esgotam depressa em sessões longas, como as de geração de código perto de um prazo.
-- **Mitigação:** garantir que todos os elementos conseguem trabalhar com o plano gratuito do Claude (o enunciado exige uma ferramenta gratuita para todos) e ter uma segunda ferramenta configurada como alternativa (GitHub Copilot, gratuito para estudantes via GitHub Education). Os artefactos (requisitos, diagramas, testes) estão em Markdown, por isso funcionam como contexto em qualquer ferramenta. Não deixar a geração de código para as 48 horas antes de um prazo.
+- **Porque é concreto:** usamos duas ferramentas (ver o README do repositório): o Claude Code (plano Max) e o GitHub Copilot (plano Free, ou Pro através do GitHub Education). Ambos têm limites de utilização que se esgotam depressa em sessões longas, como as de geração de código perto de um prazo.
+- **Mitigação:** o GitHub Copilot é a ferramenta gratuita para os quatro elementos (o enunciado exige uma), por isso qualquer um pode continuar o trabalho nele se a sua ferramenta falhar ou ficar sem quota. Os artefactos (requisitos, diagramas, testes) estão em Markdown, por isso funcionam como contexto em qualquer ferramenta. Não deixar a geração de código para as 48 horas antes de um prazo.
 - **Gatilho:** um elemento fica sem quota durante um sprint de construção.
 
 ### R11 — Elemento indisponível
