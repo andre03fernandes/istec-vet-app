@@ -84,13 +84,13 @@ Das quatro variáveis do XP, **tempo** (prazos fixos do enunciado) e **custo** (
 
 ## 5. Responsabilidades na Scrum Team
 
-A Scrum Team tem as três responsabilidades do Scrum Guide 2020: **Product Owner**, **Scrum Master** e **Developers**. **Os quatro elementos são Developers**: escrevem prompts, revêem código, escrevem testes e documentação, e fazem os seus próprios commits.
+A equipa tem as três responsabilidades do Scrum: **Product Owner**, **Scrum Master** e **Developers**. **Os quatro elementos são Developers**: escrevem prompts, revêem código, escrevem testes e documentação, e fazem os seus próprios commits.
 
 | Responsabilidade (Scrum) | Elemento | O que faz neste projeto |
 |--------------------------|----------|-------------------------|
 | **Product Owner** | Diogo Consciência | Define e comunica o Product Goal; ordena o backlog; decide o que entra no sprint; fecha as regras de negócio com o docente. Dono dos riscos de âmbito e de requisitos (R03, R05, R08). |
-| **Scrum Master** | Wilson Amorim | Garante que os eventos acontecem e respeitam o timebox; remove impedimentos; conduz as retrospetivas. Dono dos riscos de calendário e de equipa (R04, R09, R10, R11). |
-| **Developers** | Os quatro elementos | Criam o Sprint Backlog, cumprem a Definition of Done e adaptam o plano todos os dias rumo ao Sprint Goal. |
+| **Scrum Master** | Wilson Amorim | Marca e conduz a reunião semanal; remove impedimentos; acompanha os prazos. Dono dos riscos de calendário e de equipa (R04, R09, R10, R11). |
+| **Developers** | Os quatro elementos | Dividem as tarefas na reunião semanal, cumprem a Definition of Done e avisam no WhatsApp quando algo bloqueia. |
 
 Dentro dos Developers, dividimos também duas **responsabilidades adicionais**. Não são papéis do Scrum nem criam sub-equipas ou hierarquia: só garantem que cada tarefa tem alguém que responde por ela.
 
@@ -121,7 +121,7 @@ gantt
     E4 Sistema final                    :milestone, m2, 2027-01-22, 0d
 ```
 
-| Sprint | Período | Sprint Goal | Saída |
+| Sprint | Período | Objetivo | Saída |
 |--------|---------|-------------|-------|
 | **E1** | 05/11 – 22/11 | Ter a visão, os stakeholders, os riscos, o processo, o backlog e a DoD aprovados pela equipa, para servirem de base aos requisitos. | **E1** |
 | **E2** | 23/11 – 06/12 | Transformar o topo do backlog em requisitos numerados e verificáveis e escolher os 3 a 5 casos de uso, com a regra das urgências fechada. | **E2** |
@@ -176,7 +176,7 @@ Uma história só está **feita** quando cumpre a [Definition of Done](dod.md).
 | F7 Cliente semanal, sem utilizadores reais | ✔ | ✔ | ✔ | ✘ | ✔ |
 | F8 Dois sprints curtos em janeiro | ✔ | ~ | ✘ | ✔ | ~ |
 
-O único ponto parcial do modelo escolhido é o F5: o Scrum não exige documentação por fases. Resolvemos isso com um sprint por entrega, em que o documento é o incremento.
+O único ponto parcial do modelo escolhido é o F5: o Scrum não exige documentação por fases. Resolvemos isso com um sprint por entrega, em que o resultado do sprint é o documento entregue.
 
 ### 9.2 Cascata (alternativa principal)
 
