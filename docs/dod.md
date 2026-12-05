@@ -1,11 +1,11 @@
 # Definition of Done
 
-> E1 · Parte 6. A Definition of Done (DoD) da equipa: a descrição formal do estado em que o trabalho tem de estar para fazer parte do incremento.
-> **Se não cumpre a DoD, não está feito.** Trabalho "quase terminado" não conta para o incremento nem para o Sprint Review.
+> E1 · Parte 6. A Definition of Done (DoD) da equipa: o estado em que o trabalho tem de estar para entrar em `main` e numa entrega.
+> **Se não cumpre a DoD, não está feito.** Trabalho "quase terminado" não conta para a entrega.
 
 ## 1. O que é e como se relaciona com o resto
 
-- A DoD é o **compromisso do Incremento** no Scrum Guide 2020, tal como o Product Goal é o compromisso do Product Backlog e o Sprint Goal o do Sprint Backlog (ver [processo.md](processo.md#31-artefactos-e-compromissos)).
+- A DoD fixa a qualidade, que não é moeda de troca: se faltar tempo, corta-se âmbito, não qualidade (ver [processo.md](processo.md#33-variáveis-de-controlo-xp)).
 - Os **critérios de aceitação** são de cada história (ver [backlog.md](backlog.md#5-critérios-de-aceitação)). **A DoD aplica-se a todas.** Uma história pode cumprir os seus critérios e mesmo assim não estar feita, por exemplo se o código não foi revisto por outro elemento.
 - A DoD é garantida pelos **Developers** (os quatro elementos), não pelo PO nem pelo SM. O responsável de testes e qualidade (RT) verifica-a antes de cada entrega.
 - Como o código é gerado por IA, a DoD inclui **rever o que a IA gerou** (sessão 4, "Agile na era da IA").
@@ -71,9 +71,9 @@ Os sprints E1, E2 e E3 produzem documentos, não código. Um documento só está
 |------|------|------|
 | Pull request | O modelo de pull request (item T04 do backlog) tem esta lista como checklist; o revisor só aprova com tudo assinalado. | Revisor |
 | Integração contínua | A pipeline compila o projeto e corre todos os testes em cada pull request; sem CI verde não há merge. | Automático (configurada pelo RR) |
-| Sprint Review | Só se demonstra o que cumpre a DoD. | Equipa |
+| Reunião semanal | Só se dá como feito o que cumpre a DoD. | Equipa |
 | Antes de cada entrega | Verificação da DoD de documentos em todos os ficheiros da entrega. | RT |
 
 ## 5. Evolução
 
-Esta é a versão inicial, entregue no E1. A DoD é revista em cada **Sprint Retrospective**: quando um defeito da IA passa pela revisão, acrescenta-se o item que o teria apanhado. A versão usada na construção é confirmada no E3, quando o repositório fica pronto a receber código.
+Esta é a versão inicial, entregue no E1. A DoD é revista na reunião depois de cada entrega: quando um defeito da IA passa pela revisão, acrescenta-se o item que o teria apanhado. A versão usada na construção é confirmada no E3, quando o repositório fica pronto a receber código.
