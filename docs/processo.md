@@ -47,63 +47,27 @@ Cada parte do modelo responde a um facto do contexto:
 | **Prototipagem descartável só para as urgências** | F4: só a regra das urgências está mal compreendida; um wireframe da fila de urgências serve para a fechar no E2 (R08). O protótipo não entra no produto. |
 | **Revisão do registo de riscos no Sprint Planning** (ideia da espiral) | Os riscos de IA mudam à medida que o código é gerado; o registo é revisto em cada sprint, sem a análise formal completa da espiral. |
 
-### 2.1 Porque é ágil, e onde não é
+## 3. Como trabalhamos
 
-Ligamos a escolha aos valores e princípios do Manifesto Ágil (sessão 4), sem os tratar como exclusões:
+### 3.1 A semana
 
-| Valor ou princípio | Como aparece no nosso processo |
-|--------------------|--------------------------------|
-| **Responder à mudança** mais do que seguir um plano; **princípio 2** (aceitar alterações de requisitos mesmo numa fase tardia) | O pedido de mudança de 21/01 é tratado como um sprint próprio (sprint 2), preparado desde o início pela rastreabilidade e pelos testes de regressão (F3). |
-| **Software funcional** mais do que documentação abrangente | Aqui a documentação vale 50% da nota e é o prompt da IA (F5), por isso documentamos mais do que uma equipa ágil típica. Documentamos **só o que é útil**: o que a IA precisa como contexto e o que o docente avalia. |
-| **Colaboração com o cliente**; **princípio 4** (cliente e equipa trabalham juntos) | O docente faz de cliente e valida cada entrega em aula (Sprint Review). Não está disponível diariamente (F7), o que é uma limitação assumida. |
-| **Princípio 9** (excelência técnica) e **princípio 10** (simplicidade) | Testes antes do código e desenho simples contrariam o código excessivo que a IA tende a gerar (sessão 4, "Agile na era da IA"). |
-| **Princípio 12** (refletir regularmente) | Sprint Retrospective depois de cada entrega, para ajustar o processo e os prompts. |
+| Quando | Onde | O quê |
+|--------|------|-------|
+| Uma vez por semana, ao fim de semana | Google Meet ou Discord | Reunião da equipa: o que ficou feito, o que falta para a próxima entrega, quem faz o quê até à reunião seguinte e que riscos mudaram (o registo de riscos é revisto aqui). |
+| Durante a semana | Grupo de WhatsApp | Dúvidas, bloqueios e avisos, por exemplo "vou mexer no modelo de dados" (R13). |
+| Quinta-feira, na aula | Presencial | Dúvidas de requisitos levadas ao docente, que faz de cliente (F7); feedback das entregas. |
+| Antes de cada entrega | Repositório | Todos leem todos os documentos da entrega. |
+| Depois de cada entrega | Reunião seguinte | O PO ajusta o backlog ao feedback do docente e a equipa decide o que muda na forma de trabalhar. Depois do E1: documentos mais curtos e este processo descrito como é. |
 
-## 3. Como aplicamos o Scrum
+### 3.2 Como o trabalho entra no repositório
 
-Seguimos o **Scrum Guide 2020** (a versão em vigor): Scrum Team de 10 pessoas ou menos, Developers autogeridos, *responsabilidades* em vez de papéis, e três artefactos, cada um com o seu compromisso.
-
-### 3.1 Artefactos e compromissos
-
-| Artefacto | Compromisso | Onde está |
-|-----------|-------------|-----------|
-| **Product Backlog** | **Product Goal**: o objetivo de longo prazo do produto | [backlog.md](backlog.md) (versão de referência, dada à IA como contexto) e issues do GitHub (trabalho do dia a dia) |
-| **Sprint Backlog** | **Sprint Goal**: o único objetivo do sprint (ver o calendário, secção 6) | Quadro do GitHub Projects: *A fazer → Em curso → Em revisão → Feito* |
-| **Incremento** | **Definition of Done**: a qualidade exigida | [dod.md](dod.md). No código, o incremento é o ramo `main`, sempre com todos os testes a passar. |
-
-### 3.2 Eventos
-
-| Evento | Como o adaptamos | Porquê |
-|--------|------------------|--------|
-| **Sprint** | De 2 dias (sprint 2) a 3 semanas de tempo de projeto, sempre menos de 1 mês. Um sprint por entrega e dois de construção, como o enunciado prevê. | O guia pede 1 mês ou menos; as entregas dão o ritmo (F5, F8). |
-| **Sprint Planning** | Depois da aula de quinta-feira em que o sprint começa: Porquê (Sprint Goal), O quê (itens do topo do backlog), Como (tarefas de 1 dia ou menos). Inclui rever o registo de riscos. Máximo de 1 hora. | A aula já junta toda a equipa. |
-| **Daily Scrum** | **Nos sprints de construção**: mensagem diária assíncrona no canal da equipa, no formato que os Developers escolheram: o que fiz, o que vou fazer, o que me bloqueia. **Nos sprints de especificação**: dois pontos de situação por semana, no mesmo formato. | Uma reunião presencial diária é inviável para quem tem aulas às 20h00 e trabalha durante o dia (F6). Nos sprints de construção o ritmo é mais intenso e o prazo mais curto (F3, F8), por isso a sincronização passa a diária. |
-| **Sprint Review** | Sprints de especificação: a entrega no repositório e o feedback do docente na aula seguinte, que ajusta o backlog. Sprint 1: demonstração interna dos casos de uso com os testes a passar. Sprint 2: a defesa. | O docente é o cliente (F7). O que se mostra é trabalho feito, não slides. |
-| **Sprint Retrospective** | 20 minutos depois de cada entrega: o que correu bem, o que melhorar e que ações concretas aplicamos, incluindo na DoD e na forma de usar a IA. | As lições sobre como usar a IA mudam o sprint seguinte. |
+- **No E1**, cada elemento escreveu documentos diferentes, com os seus próprios commits, e todos reviram todos os documentos antes da entrega. Não usámos pull requests.
+- **A partir do E2**, cada alteração é feita num ramo próprio, com nome em inglês (por exemplo, `docs/use-cases`), e entra em `main` por pull request revisto por outro elemento. Só conta para a entrega o que está em `main` à hora do prazo.
+- O backlog de referência é o [backlog.md](backlog.md); a qualidade exigida está na [Definition of Done](dod.md).
 
 ### 3.3 Variáveis de controlo (XP)
 
 Das quatro variáveis do XP, **tempo** (prazos fixos do enunciado) e **custo** (4 pessoas a tempo parcial) não mudam. A **qualidade** não é moeda de troca: está fixada na [Definition of Done](dod.md). A variável que ajustamos é o **âmbito**: se faltar tempo, cortamos histórias pelo fundo do backlog (*Could*, depois *Should*), nunca pelo topo.
-
-### 3.4 Pilares e valores
-
-O Scrum assenta no **empirismo**: as decisões tomam-se com base no que se observa. Os três pilares têm, no nosso projeto, um sítio concreto onde acontecem:
-
-| Pilar | Onde acontece no nosso projeto |
-|-------|--------------------------------|
-| **Transparência** | Tudo está no repositório e é visível para a equipa e para o docente: documentos em `docs/`, backlog em Markdown, quadro do GitHub Projects, pull requests com a revisão escrita, histórico de commits de cada elemento. A [Definition of Done](dod.md) torna explícito o que quer dizer "feito". |
-| **Inspeção** | A revisão de cada pull request por outro elemento; a integração contínua, que corre os testes em cada pull request; a Sprint Review com o docente em cada entrega; a revisão do registo de riscos no Sprint Planning. |
-| **Adaptação** | O PO reordena o backlog depois do feedback do docente; a Sprint Retrospective muda a DoD e a forma de usar a IA; quando um teste falha, o código gerado é corrigido antes de entrar em `main`; o pedido de mudança é absorvido no sprint 2. |
-
-Os cinco valores traduzem-se em compromissos de equipa concretos:
-
-| Valor | O que significa para nós |
-|-------|--------------------------|
-| **Compromisso** | Cada elemento cumpre as tarefas que escolheu no Sprint Planning e faz os seus próprios commits; se não conseguir, avisa no ponto de situação, não no dia da entrega. |
-| **Foco** | Só se trabalha em histórias do sprint corrente; o que a IA propõe fora delas não entra (risco R05). |
-| **Abertura** | Os defeitos da IA e os erros próprios são registados, não escondidos; o uso de IA é declarado no README. |
-| **Respeito** | A revisão de um pull request critica o código, não a pessoa; as decisões do PO sobre o backlog são respeitadas mesmo quando um Developer discorda. |
-| **Coragem** | Rejeitar código gerado que passa nos testes mas que ninguém percebe (risco R04); dizer ao docente cedo que a regra das urgências não está fechada (risco R08). |
 
 ## 4. Práticas do XP na construção
 
